@@ -1,0 +1,13 @@
+# SaveDemo smoke test. Lower screen = the 400x240 game at 0.8 scale, 24 px from the top
+# (touch x = game x * 0.8, touch y = game y * 0.8 + 24).
+10 touch 160 120
+14 touch up
+# drag box 1 (game 9..41, 50..82 -> touch about 20, 76) down to the middle
+100 touch 20 76
+110 touch 60 110
+120 touch 120 150
+130 touch 160 160
+140 touch up
+# Save Locations button (game 2..82, 218..238 -> touch 30, 206)
+180 touch 30 206
+186 touch up

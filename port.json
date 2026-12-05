@@ -1,0 +1,18 @@
+{
+  "_about": "Settings read by FlashPorter's tools/port.py (docs/PORTING_GUIDE.md); \"translated\": how the game is translated, \"3ds\": what belongs to that console.",
+  "name": "savedemo",
+  "title": "Save Demo",
+  "description": "Flixel FlxSave demo: drag the boxes, save their places",
+  "author": "TestSubject06 / FlashPorter",
+  "original_repo": "TestSubject06/SaveDemo",
+  "asset_root": "original",
+  "3ds": {
+    "keys": [
+      ["A", 65536, "MenuState", null],
+      ["X", 65536, "PlayState", "Save Locations"],
+      ["Y", 65536, "PlayState", "Load Locations"],
+      ["B", 65536, "PlayState", "Clear Save"],
+      ["SELECT", 65536, "PlayState", "Quit"]
+    ]
+  }
+}

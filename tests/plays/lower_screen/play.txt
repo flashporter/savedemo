@@ -1,0 +1,19 @@
+# the menus and buttons of the lower screen, written by hand, from empty saves
+random 1
+20 touch 160 80
+24 touch up
+60 touch 34 50
+70 touch 80 90
+80 touch 140 130
+130 touch 160 150
+140 touch up
+200 touch 40 224
+206 touch up
+300 touch 110 224
+306 touch up
+360 touch 200 224
+366 touch up
+450 touch 110 224
+456 touch up
+560 touch 280 224
+566 touch up
