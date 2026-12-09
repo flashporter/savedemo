@@ -1,6 +1,22 @@
 /* PlayState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+
 static const GameVT PlayState_gvt = {
 	.FlxBasic_destroy = (void *)FlxGroup_destroy,
 	.FlxBasic_preUpdate = (void *)FlxGroup_preUpdate,
@@ -34,11 +50,6 @@ void PlayState_ctor(PlayState *self)
 
 void PlayState_create(PlayState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	FlxText *dragText = NULL;
 	int32_t i = 0;
 	FlxButton *box = NULL;
@@ -68,8 +79,8 @@ void PlayState_create(PlayState *self)
 	/* And let's make some boxes! */
 	for (i = 0; i < self->numBoxes; i++) {
 		/* If we already have some save data to work with, then let's go ahead and put it to use */
-		if (!any_is_null(dyn_get_site(&_ds1, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"))) {
-			box = (_t1 = any_to_num(dyn_get_site(&_ds2, &PlayState_class, dyn_index_in(&PlayState_class, dyn_get_site(&_ds3, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), any_num(i)), "x")), _t2 = any_to_num(dyn_get_site(&_ds4, &PlayState_class, dyn_index_in(&PlayState_class, dyn_get_site(&_ds5, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), any_num(i)), "y")), FlxButton_new(_t1, _t2, as3_num_toString((((int64_t)i + 1)), 10), any_obj(NULL)));
+		if (!any_is_null(dyn_get_site(&_dx1, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"))) {
+			box = (_t1 = any_to_num(dyn_get_site(&_dx3, &PlayState_class, dyn_index_in(&PlayState_class, dyn_get_site(&_dx2, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), any_num(i)), "x")), _t2 = any_to_num(dyn_get_site(&_dx5, &PlayState_class, dyn_index_in(&PlayState_class, dyn_get_site(&_dx4, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), any_num(i)), "y")), FlxButton_new(_t1, _t2, as3_num_toString((((int64_t)i + 1)), 10), any_obj(NULL)));
 			/* I'm using a FlxButton in this instance because I can use if(button.state == FlxButton.PRESSED) */
 			/* to detect if the mouse is held down on a button */
 			FlxText_set_text(self->topText, "Loaded positions");
@@ -147,10 +158,6 @@ void PlayState_update(PlayState *self)
 /* Called when the user clicks the 'Save Locations' button */
 void PlayState_onSave(PlayState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	FlxButton *a = NULL;
 	int32_t tempCount = 0;
 	uint32_t _i1;
@@ -162,19 +169,19 @@ void PlayState_onSave(PlayState *self)
 	FlxPoint *_t5;
 	AS3_SELF(self);
 	/* Do we already have a save? if not then we need to make one */
-	if (any_is_null(dyn_get_site(&_ds1, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"))) {
+	if (any_is_null(dyn_get_site(&_dx6, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"))) {
 		/* lets make a new array at the location data/ */
 		/* don't worry, if its not there - then flash will make a new variable there */
 		/* You can also do something like gameSave.data.randomBool = true; */
 		/* and if randomBool didn't exist before, then flash will create a boolean there. */
 		/* though it's best to make a new type() before setting it, so you know the correct type is kept */
-		dyn_set_site(&_ds2, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions", any_obj(List_new()));
+		dyn_set_site(&_dx7, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions", any_obj(List_new()));
 		for (_l1 = AS3_NN(FlxGroup *, self->boxGroup)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
 			a = ((FlxButton *)List_getObj(_l1, _i1));
 			/* Cast the boxPositions as an array, you don't have to - but i like my FlashDevelop to highlight so i know im doing it right. */
-			List_push(AS3_NN(As3List *, (((As3List *)any_to_obj(dyn_get_site(&_ds3, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"))))), any_obj(FlxPoint_new(AS3_NN(FlxButton *, a)->x, AS3_NN(FlxButton *, a)->y)));
+			List_push(AS3_NN(As3List *, (((As3List *)any_to_obj(dyn_get_site(&_dx8, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"))))), any_obj(FlxPoint_new(AS3_NN(FlxButton *, a)->x, AS3_NN(FlxButton *, a)->y)));
 		}
 		FlxText_set_text(self->topText, "Created a new save, and saved positions");
 		FlxSprite_set_alpha((FlxSprite *)self->topText, 1);
@@ -187,7 +194,7 @@ void PlayState_onSave(PlayState *self)
 			if (!list_has_item(_l2, _i2))
 				continue;
 			a = ((FlxButton *)List_getObj(_l2, _i2));
-			_t3 = dyn_get_site(&_ds4, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), _t4 = tempCount, _t5 = FlxPoint_new(AS3_NN(FlxButton *, a)->x, AS3_NN(FlxButton *, a)->y), dyn_index_set_in(&PlayState_class, _t3, any_num(_t4), any_obj(_t5));
+			_t3 = dyn_get_site(&_dx9, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), _t4 = tempCount, _t5 = FlxPoint_new(AS3_NN(FlxButton *, a)->x, AS3_NN(FlxButton *, a)->y), dyn_index_set_in(&PlayState_class, _t3, any_num(_t4), any_obj(_t5));
 			tempCount++;
 		}
 		FlxText_set_text(self->topText, "Overwrote old positions");
@@ -198,18 +205,13 @@ void PlayState_onSave(PlayState *self)
 /* Called when the user clicks the 'Load Locations' button */
 void PlayState_onLoad(PlayState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	int32_t tempCount = 0;
 	FlxButton *a = NULL;
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
 	/* Loading what? Theres no save data! */
-	if (any_is_null(dyn_get_site(&_ds1, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"))) {
+	if (any_is_null(dyn_get_site(&_dx10, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"))) {
 		FlxText_set_text(self->topText, "Failed to load - There's no save");
 		FlxSprite_set_alpha((FlxSprite *)self->topText, 1);
 	} else {
@@ -221,8 +223,8 @@ void PlayState_onLoad(PlayState *self)
 			if (!list_has_item(_l1, _i1))
 				continue;
 			a = ((FlxButton *)List_getObj(_l1, _i1));
-			AS3_NN(FlxButton *, a)->x = any_to_num(dyn_get_site(&_ds2, &PlayState_class, dyn_index_in(&PlayState_class, dyn_get_site(&_ds3, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), any_num(tempCount)), "x"));
-			AS3_NN(FlxButton *, a)->y = any_to_num(dyn_get_site(&_ds4, &PlayState_class, dyn_index_in(&PlayState_class, dyn_get_site(&_ds5, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), any_num(tempCount)), "y"));
+			AS3_NN(FlxButton *, a)->x = any_to_num(dyn_get_site(&_dx12, &PlayState_class, dyn_index_in(&PlayState_class, dyn_get_site(&_dx11, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), any_num(tempCount)), "x"));
+			AS3_NN(FlxButton *, a)->y = any_to_num(dyn_get_site(&_dx14, &PlayState_class, dyn_index_in(&PlayState_class, dyn_get_site(&_dx13, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), any_num(tempCount)), "y"));
 			tempCount++;
 		}
 		FlxText_set_text(self->topText, "Loaded positions");
@@ -233,10 +235,9 @@ void PlayState_onLoad(PlayState *self)
 /* Called when the user clicks the 'Clear Save' button */
 void PlayState_onClear(PlayState *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	/* Lets just wipe the whole boxPositions array */
-	dyn_set_site(&_ds1, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions", any_obj(NULL));
+	dyn_set_site(&_dx15, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions", any_obj(NULL));
 	FlxText_set_text(self->topText, "Save erased");
 	FlxSprite_set_alpha((FlxSprite *)self->topText, 1);
 }
