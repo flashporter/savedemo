@@ -1,0 +1,2 @@
+MenuState.create#3	press A to test
+PlayState.create#4	Drag with the Stylus

@@ -54,8 +54,10 @@ void PlayState_create(PlayState *self)
 	int32_t i = 0;
 	FlxButton *box = NULL;
 	Number _t1;
-	Number _t2;
+	uint32_t _t2;
 	Number _t3;
+	Number _t4;
+	Number _t5;
 	AS3_SELF(self);
 	FlxG_set_framerate(60);
 	FlxG_set_flashFramerate(60);
@@ -68,7 +70,7 @@ void PlayState_create(PlayState *self)
 	AS3_STORE_FIELD(FlxText *, self, self->topText, FlxText_new(0, 2, FlxG_width, "Welcome!", true));
 	FlxText_set_alignment(self->topText, "center");
 	/* This just makes some dim text with instructions */
-	dragText = FlxText_new(5, (((Number)FlxG_height / 2) - 20), FlxG_width, "Drag with the Stylus", true);
+	dragText = (_t1 = (((Number)FlxG_height / 2) - 20), _t2 = FlxG_width, FlxText_new(5, _t1, _t2, NativeText_lang("PlayState.create#4", "Click to Drag"), true));
 	V_FlxSprite_set_color(dragText, AS3_UINT(0x10101010));
 	FlxText_set_size(dragText, 50);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)dragText);
@@ -80,13 +82,13 @@ void PlayState_create(PlayState *self)
 	for (i = 0; i < self->numBoxes; i++) {
 		/* If we already have some save data to work with, then let's go ahead and put it to use */
 		if (!any_is_null(dyn_get_site(&_dx1, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"))) {
-			box = (_t1 = any_to_num(dyn_get_site(&_dx3, &PlayState_class, dyn_index_in(&PlayState_class, dyn_get_site(&_dx2, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), any_num(i)), "x")), _t2 = any_to_num(dyn_get_site(&_dx5, &PlayState_class, dyn_index_in(&PlayState_class, dyn_get_site(&_dx4, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), any_num(i)), "y")), FlxButton_new(_t1, _t2, as3_num_toString((((int64_t)i + 1)), 10), any_obj(NULL)));
+			box = (_t3 = any_to_num(dyn_get_site(&_dx3, &PlayState_class, dyn_index_in(&PlayState_class, dyn_get_site(&_dx2, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), any_num(i)), "x")), _t4 = any_to_num(dyn_get_site(&_dx5, &PlayState_class, dyn_index_in(&PlayState_class, dyn_get_site(&_dx4, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), any_num(i)), "y")), FlxButton_new(_t3, _t4, as3_num_toString((((int64_t)i + 1)), 10), any_obj(NULL)));
 			/* I'm using a FlxButton in this instance because I can use if(button.state == FlxButton.PRESSED) */
 			/* to detect if the mouse is held down on a button */
 			FlxText_set_text(self->topText, "Loaded positions");
 		} else {
 			/* If not, oh well we'll just put them in the default locations */
-			box = (_t3 = ((((Number)i * 35)) + 9), FlxButton_new(_t3, 50, as3_num_toString((((int64_t)i + 1)), 10), any_obj(NULL)));
+			box = (_t5 = ((((Number)i * 35)) + 9), FlxButton_new(_t5, 50, as3_num_toString((((int64_t)i + 1)), 10), any_obj(NULL)));
 			if (((Number)i * 35) > 360) {
 				AS3_NN(FlxButton *, box)->y = 85;
 				AS3_NN(FlxButton *, box)->x = (((((Number)i * 35) - 2)) - 339);
