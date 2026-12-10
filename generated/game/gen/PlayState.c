@@ -60,12 +60,12 @@ void PlayState_create(PlayState *self)
 	FlxG_set_framerate(60);
 	FlxG_set_flashFramerate(60);
 	/* So here's the core of this demo - the FlxSave you have to instantiate a new one before you can use it */
-	AS3_STORE_WB(FlxSave *, self->gameSave, FlxSave_new());
+	AS3_STORE_FIELD(FlxSave *, self, self->gameSave, FlxSave_new());
 	/* And then you have to bind it to the save data, you can use different bind strings in different parts of your game */
 	/* you MUST bind the save before it can be used. */
 	FlxSave_bind((FlxSave *)self->gameSave, "SaveDemo");
 	/* Since we need the text before the usual end of the demo we'll initialize it up here. */
-	AS3_STORE_WB(FlxText *, self->topText, FlxText_new(0, 2, FlxG_width, "Welcome!", true));
+	AS3_STORE_FIELD(FlxText *, self, self->topText, FlxText_new(0, 2, FlxG_width, "Welcome!", true));
 	FlxText_set_alignment(self->topText, "center");
 	/* This just makes some dim text with instructions */
 	dragText = FlxText_new(5, (((Number)FlxG_height / 2) - 20), FlxG_width, "Drag with the Stylus", true);
@@ -73,9 +73,9 @@ void PlayState_create(PlayState *self)
 	FlxText_set_size(dragText, 50);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)dragText);
 	/* Set out offset to non-null here */
-	AS3_STORE_WB(FlxPoint *, self->dragOffset, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->dragOffset, FlxPoint_new(0, 0));
 	/* Make a group to place the boxes in */
-	AS3_STORE_WB(FlxGroup *, self->boxGroup, FlxGroup_new(0));
+	AS3_STORE_FIELD(FlxGroup *, self, self->boxGroup, FlxGroup_new(0));
 	/* And let's make some boxes! */
 	for (i = 0; i < self->numBoxes; i++) {
 		/* If we already have some save data to work with, then let's go ahead and put it to use */
@@ -101,13 +101,13 @@ void PlayState_create(PlayState *self)
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->boxGroup);
 	/* Add the group to the state */
 	/* Get out buttons set up along the bottom of the screen */
-	AS3_STORE_WB(FlxButton *, self->demoSave, FlxButton_new(2, (Number)(((int64_t)FlxG_height - 22)), "Save Locations", any_fn(self, (void *)PlayState_onSave)));
+	AS3_STORE_FIELD(FlxButton *, self, self->demoSave, FlxButton_new(2, (Number)(((int64_t)FlxG_height - 22)), "Save Locations", any_fn(self, (void *)PlayState_onSave)));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->demoSave);
-	AS3_STORE_WB(FlxButton *, self->demoLoad, FlxButton_new(82, (Number)(((int64_t)FlxG_height - 22)), "Load Locations", any_fn(self, (void *)PlayState_onLoad)));
+	AS3_STORE_FIELD(FlxButton *, self, self->demoLoad, FlxButton_new(82, (Number)(((int64_t)FlxG_height - 22)), "Load Locations", any_fn(self, (void *)PlayState_onLoad)));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->demoLoad);
-	AS3_STORE_WB(FlxButton *, self->demoClear, FlxButton_new(202, (Number)(((int64_t)FlxG_height - 22)), "Clear Save", any_fn(self, (void *)PlayState_onClear)));
+	AS3_STORE_FIELD(FlxButton *, self, self->demoClear, FlxButton_new(202, (Number)(((int64_t)FlxG_height - 22)), "Clear Save", any_fn(self, (void *)PlayState_onClear)));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->demoClear);
-	AS3_STORE_WB(FlxButton *, self->demoQuit, FlxButton_new(320, (Number)(((int64_t)FlxG_height - 22)), "Quit", any_fn(self, (void *)PlayState_onQuit)));
+	AS3_STORE_FIELD(FlxButton *, self, self->demoQuit, FlxButton_new(320, (Number)(((int64_t)FlxG_height - 22)), "Quit", any_fn(self, (void *)PlayState_onQuit)));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->demoQuit);
 	/* Let's not forget about our old text, which needs to be above everything else */
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->topText);
@@ -139,13 +139,13 @@ void PlayState_update(PlayState *self)
 				/* The offset is used to make the box stick to the cursor and not snap to the corner */
 				AS3_NN(FlxPoint *, self->dragOffset)->y = (AS3_NN(FlxButton *, a)->y - AS3_NN(Mouse *, FlxG_mouse)->y);
 				self->dragging = true;
-				AS3_STORE_WB(FlxObject *, self->dragTarget, (FlxObject *)a);
+				AS3_STORE_FIELD(FlxObject *, self, self->dragTarget, (FlxObject *)a);
 			}
 		}
 	}
 	/* If you let go, then release that box! */
 	if (Mouse_justReleased((Mouse *)FlxG_mouse)) {
-		AS3_STORE_WB(FlxObject *, self->dragTarget, NULL);
+		AS3_STORE_FIELD(FlxObject *, self, self->dragTarget, NULL);
 		self->dragging = false;
 	}
 	/* And lets move the box around */
