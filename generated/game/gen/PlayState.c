@@ -135,7 +135,7 @@ void PlayState_update(PlayState *self)
 		for (_l1 = AS3_NN(FlxGroup *, self->boxGroup)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			a = ((FlxButton *)List_getObj(_l1, _i1));
+			a = AS3_ITEM_TO(FlxButton *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxButton_class);
 			if (AS3_NN(FlxButton *, a)->status == FlxButton_PRESSED) {
 				AS3_NN(FlxPoint *, self->dragOffset)->x = (AS3_NN(FlxButton *, a)->x - AS3_NN(Mouse *, FlxG_mouse)->x);
 				/* The offset is used to make the box stick to the cursor and not snap to the corner */
@@ -181,7 +181,7 @@ void PlayState_onSave(PlayState *self)
 		for (_l1 = AS3_NN(FlxGroup *, self->boxGroup)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			a = ((FlxButton *)List_getObj(_l1, _i1));
+			a = AS3_ITEM_TO(FlxButton *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxButton_class);
 			/* Cast the boxPositions as an array, you don't have to - but i like my FlashDevelop to highlight so i know im doing it right. */
 			List_push(AS3_NN(As3List *, (((As3List *)any_to_obj(dyn_get_site(&_dx8, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"))))), any_obj(FlxPoint_new(AS3_NN(FlxButton *, a)->x, AS3_NN(FlxButton *, a)->y)));
 		}
@@ -195,7 +195,7 @@ void PlayState_onSave(PlayState *self)
 		for (_l2 = AS3_NN(FlxGroup *, self->boxGroup)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			if (!list_has_item(_l2, _i2))
 				continue;
-			a = ((FlxButton *)List_getObj(_l2, _i2));
+			a = AS3_ITEM_TO(FlxButton *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxButton_class);
 			_t3 = dyn_get_site(&_dx9, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), _t4 = tempCount, _t5 = FlxPoint_new(AS3_NN(FlxButton *, a)->x, AS3_NN(FlxButton *, a)->y), dyn_index_set_in(&PlayState_class, _t3, any_num(_t4), any_obj(_t5));
 			tempCount++;
 		}
@@ -224,7 +224,7 @@ void PlayState_onLoad(PlayState *self)
 		for (_l1 = AS3_NN(FlxGroup *, self->boxGroup)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			a = ((FlxButton *)List_getObj(_l1, _i1));
+			a = AS3_ITEM_TO(FlxButton *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxButton_class);
 			AS3_NN(FlxButton *, a)->x = any_to_num(dyn_get_site(&_dx12, &PlayState_class, dyn_index_in(&PlayState_class, dyn_get_site(&_dx11, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), any_num(tempCount)), "x"));
 			AS3_NN(FlxButton *, a)->y = any_to_num(dyn_get_site(&_dx14, &PlayState_class, dyn_index_in(&PlayState_class, dyn_get_site(&_dx13, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), any_num(tempCount)), "y"));
 			tempCount++;
