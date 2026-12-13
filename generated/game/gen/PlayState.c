@@ -27,14 +27,30 @@ static const GameVT PlayState_gvt = {
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 	.FlxState_create = (void *)PlayState_create,
 };
+static const As3GcRef PlayState_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState, cameras), 0},
+	{(uint16_t)offsetof(PlayState, members), 0},
+	{(uint16_t)offsetof(PlayState, _sortIndex), 0},
+	{(uint16_t)offsetof(PlayState, gameSave), 0},
+	{(uint16_t)offsetof(PlayState, boxGroup), 0},
+	{(uint16_t)offsetof(PlayState, dragOffset), 0},
+	{(uint16_t)offsetof(PlayState, dragTarget), 0},
+	{(uint16_t)offsetof(PlayState, demoSave), 0},
+	{(uint16_t)offsetof(PlayState, demoLoad), 0},
+	{(uint16_t)offsetof(PlayState, demoClear), 0},
+	{(uint16_t)offsetof(PlayState, demoQuit), 0},
+	{(uint16_t)offsetof(PlayState, topText), 0},
+};
 const As3Class PlayState_class = {
 	"PlayState", &FlxState_class, (void *(*)(void))PlayState_new,
 	.gvt = &PlayState_gvt,
+	.gcRefs = PlayState_gcRefs,
+	.gcRefCount = 12,
 };
 
 PlayState *PlayState_new(void)
 {
-	PlayState *self = as3_alloc_obj(sizeof *self);
+	PlayState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState_class;
 	self->length = NAN;
 	self->numBoxes = 20;
