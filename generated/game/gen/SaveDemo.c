@@ -21,6 +21,7 @@ static const GameVT SaveDemo_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -43,7 +44,6 @@ static const As3GcRef SaveDemo_gcRefs[] = {
 	{(uint16_t)offsetof(SaveDemo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(SaveDemo, scale9Grid), 0},
 	{(uint16_t)offsetof(SaveDemo, _cacheBd), 0},
-	{(uint16_t)offsetof(SaveDemo, _cacheM), 0},
 	{(uint16_t)offsetof(SaveDemo, _ct), 0},
 	{(uint16_t)offsetof(SaveDemo, focusRect), 1},
 	{(uint16_t)offsetof(SaveDemo, contextMenu), 1},
@@ -67,7 +67,7 @@ const As3Class SaveDemo_class = {
 	"SaveDemo", &FlxGame_class, (void *(*)(void))SaveDemo_new,
 	.gvt = &SaveDemo_gvt,
 	.gcRefs = SaveDemo_gcRefs,
-	.gcRefCount = 33,
+	.gcRefCount = 32,
 };
 
 SaveDemo *SaveDemo_new(void)
