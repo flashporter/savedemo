@@ -178,13 +178,14 @@ void PlayState_onSave(PlayState *self)
 {
 	FlxButton *a = NULL;
 	int32_t tempCount = 0;
-	uint32_t _i1;
-	As3List *_l1;
+	Any _t1;
 	uint32_t _i2;
 	As3List *_l2;
-	Any _t3;
-	int32_t _t4;
-	FlxPoint *_t5;
+	uint32_t _i3;
+	As3List *_l3;
+	Any _t4;
+	int32_t _t5;
+	FlxPoint *_t6;
 	AS3_SELF(self);
 	/* Do we already have a save? if not then we need to make one */
 	if (any_is_null(dyn_get_site(&_dx6, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"))) {
@@ -193,13 +194,13 @@ void PlayState_onSave(PlayState *self)
 		/* You can also do something like gameSave.data.randomBool = true; */
 		/* and if randomBool didn't exist before, then flash will create a boolean there. */
 		/* though it's best to make a new type() before setting it, so you know the correct type is kept */
-		dyn_set_site(&_dx7, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions", any_obj(List_new()));
-		for (_l1 = AS3_NN(FlxGroup *, self->boxGroup)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
-			if (!list_has_item(_l1, _i1))
+		_t1 = AS3_NN(FlxSave *, self->gameSave)->data, dyn_set_site(&_dx7, &PlayState_class, _t1, "boxPositions", any_obj(List_new()));
+		for (_l2 = AS3_NN(FlxGroup *, self->boxGroup)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+			if (!list_has_item(_l2, _i2))
 				continue;
-			a = AS3_ITEM_TO(FlxButton *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxButton_class);
+			a = AS3_ITEM_TO(FlxButton *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxButton_class);
 			/* Cast the boxPositions as an array, you don't have to - but i like my FlashDevelop to highlight so i know im doing it right. */
-			List_push(AS3_NN(As3List *, (((As3List *)any_to_obj(dyn_get_site(&_dx8, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"))))), any_obj(FlxPoint_new(AS3_NN(FlxButton *, a)->x, AS3_NN(FlxButton *, a)->y)));
+			List_push(AS3_NN(As3List *, ((As3List *)as3_as(any_to_inst(dyn_get_site(&_dx8, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions")), &As3List_class))), any_obj(FlxPoint_new(AS3_NN(FlxButton *, a)->x, AS3_NN(FlxButton *, a)->y)));
 		}
 		FlxText_set_text(self->topText, "Created a new save, and saved positions");
 		FlxSprite_set_alpha((FlxSprite *)self->topText, 1);
@@ -208,11 +209,11 @@ void PlayState_onSave(PlayState *self)
 		/* Now we're not doing a real for-loop here, because i REALLY like for each, so we'll need our own index count */
 		tempCount = 0;
 		/* For each button in the group boxGroup - I'm sure you see why I like this already */
-		for (_l2 = AS3_NN(FlxGroup *, self->boxGroup)->members, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
-			if (!list_has_item(_l2, _i2))
+		for (_l3 = AS3_NN(FlxGroup *, self->boxGroup)->members, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+			if (!list_has_item(_l3, _i3))
 				continue;
-			a = AS3_ITEM_TO(FlxButton *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxButton_class);
-			_t3 = dyn_get_site(&_dx9, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), _t4 = tempCount, _t5 = FlxPoint_new(AS3_NN(FlxButton *, a)->x, AS3_NN(FlxButton *, a)->y), dyn_index_set_in(&PlayState_class, _t3, any_num(_t4), any_obj(_t5));
+			a = AS3_ITEM_TO(FlxButton *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxButton_class);
+			_t4 = dyn_get_site(&_dx9, &PlayState_class, AS3_NN(FlxSave *, self->gameSave)->data, "boxPositions"), _t5 = tempCount, _t6 = FlxPoint_new(AS3_NN(FlxButton *, a)->x, AS3_NN(FlxButton *, a)->y), dyn_index_set_in(&PlayState_class, _t4, any_num(_t5), any_obj(_t6));
 			tempCount++;
 		}
 		FlxText_set_text(self->topText, "Overwrote old positions");
