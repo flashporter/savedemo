@@ -43,6 +43,7 @@ static const As3GcRef SaveDemo_gcRefs[] = {
 	{(uint16_t)offsetof(SaveDemo, opaqueBackground), 1},
 	{(uint16_t)offsetof(SaveDemo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(SaveDemo, scale9Grid), 0},
+	{(uint16_t)offsetof(SaveDemo, _clipBd), 0},
 	{(uint16_t)offsetof(SaveDemo, _cacheBd), 0},
 	{(uint16_t)offsetof(SaveDemo, _ct), 0},
 	{(uint16_t)offsetof(SaveDemo, focusRect), 1},
@@ -67,7 +68,7 @@ const As3Class SaveDemo_class = {
 	"SaveDemo", &FlxGame_class, (void *(*)(void))SaveDemo_new,
 	.gvt = &SaveDemo_gvt,
 	.gcRefs = SaveDemo_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 33,
 };
 
 SaveDemo *SaveDemo_new(void)
